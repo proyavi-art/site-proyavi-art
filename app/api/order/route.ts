@@ -10,6 +10,7 @@ export async function POST(request: Request) {
 
     const name = formData.get("name")?.toString().trim() || "";
     const email = formData.get("email")?.toString().trim() || "";
+    const phone = formData.get("phone")?.toString().trim() || "";
     const service = formData.get("service")?.toString().trim() || "";
     const comments = formData.get("comments")?.toString().trim() || "";
     const fileLink = formData.get("file_link")?.toString().trim() || "";
@@ -27,7 +28,9 @@ export async function POST(request: Request) {
     const hasFile = file && file.size > 0;
     const hasLink = !!fileLink;
 
-    if (!hasFile && !hasLink) {
+    const isDigitization = service === "Оцифровка фотоархива";
+
+    if (!isDigitization && !hasFile && !hasLink) {
       return NextResponse.json(
         { success: false, error: "Необходимо загрузить файл или указать ссылку" },
         { status: 400 }
@@ -37,34 +40,41 @@ export async function POST(request: Request) {
     let text = `📷 **НОВАЯ ЗАЯВКА НА PROЯВЛЕНИЕ**\n\n`;
     text += `👤 Имя: ${name}\n`;
     text += `📧 Email: ${email}\n`;
+    if (phone) text += `📞 Телефон: ${phone}\n`;
     text += `🛠 Услуга: ${service || "—"}\n\n`;
     text += `📖 История снимка:\n${comments || "—"}\n\n`;
     if (hasLink) text += `🔗 Ссылка на облако: ${fileLink}\n`;
 
+    // --- Telegram (не критично: если API заблокирован — просто пропускаем) ---
     if (BOT_TOKEN && CHAT_ID) {
-      await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: CHAT_ID,
-          text: text.replace(/\\n/g, "\n"),
-          parse_mode: "Markdown",
-        }),
-      });
-
-      if (hasFile && file) {
-        const telegramFormData = new FormData();
-        telegramFormData.append("chat_id", CHAT_ID);
-        telegramFormData.append("document", file, file.name);
-        telegramFormData.append("caption", `Файл от ${name}`);
-
-        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendDocument`, {
+      try {
+        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
           method: "POST",
-          body: telegramFormData,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: text.replace(/\\n/g, "\n"),
+            parse_mode: "Markdown",
+          }),
         });
+
+        if (hasFile && file) {
+          const telegramFormData = new FormData();
+          telegramFormData.append("chat_id", CHAT_ID);
+          telegramFormData.append("document", file, file.name);
+          telegramFormData.append("caption", `Файл от ${name}`);
+
+          await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendDocument`, {
+            method: "POST",
+            body: telegramFormData,
+          });
+        }
+      } catch (e) {
+        console.error("Telegram недоступен, заявка уйдёт по SMTP:", e);
       }
     }
 
+    // --- SMTP: основной канал доставки, фото прикрепляется к письму ---
     const smtpHost = process.env.SMTP_HOST;
     if (smtpHost) {
       const transporter = nodemailer.createTransport({
@@ -77,11 +87,20 @@ export async function POST(request: Request) {
         },
       });
 
+      const attachments = [];
+      if (hasFile && file) {
+        attachments.push({
+          filename: file.name || "photo.jpg",
+          content: Buffer.from(await file.arrayBuffer()),
+        });
+      }
+
       await transporter.sendMail({
         from: `"ProЯвь" <${process.env.SMTP_USER}>`,
         to: "moment@proyavi.art",
         subject: `Новая заявка на ProЯвку — ${name}`,
         text: text.replace(/\\n/g, "\n"),
+        attachments,
       });
     }
 
