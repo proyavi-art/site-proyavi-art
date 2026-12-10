@@ -214,11 +214,11 @@ export default function OzifrovkaPage() {
       {/* HERO */}
       <section className="pt-24 pb-12 px-4 text-center">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-3 gap-2 mb-10">
-            <img src="/images/gallery/family.jpg" alt="Оцифровка семейных фотографий" className="w-full h-40 md:h-56 object-cover rounded-2xl" />
-            <img src="/images/gallery/portrait.jpg" alt="Оцифровка портретных фотографий" className="w-full h-40 md:h-56 object-cover rounded-2xl" />
-            <img src="/images/gallery/xix.jpg" alt="Оцифровка фотографий XIX века" className="w-full h-40 md:h-56 object-cover rounded-2xl" />
-          </div>
+          <img
+            src="/images/ozifrovka/hero.jpg"
+            alt="Выездная оцифровка фотоархивов — процесс работы"
+            className="w-full h-56 md:h-80 object-cover rounded-2xl mb-10"
+          />
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Выездная оцифровка фотоархивов.</h1>
           <p className="text-xl text-gray-700">Бережно. В вашем присутствии.</p>
         </div>
@@ -231,10 +231,10 @@ export default function OzifrovkaPage() {
 
           <div className="grid lg:grid-cols-2 gap-10 items-start">
             <div className="grid grid-cols-2 gap-2">
-              <img src="/images/gallery/places.jpg" alt="Работа с фотоархивом" className="w-full h-40 object-cover rounded-2xl" />
-              <img src="/images/gallery/instant.jpg" alt="Моментальные снимки в архиве" className="w-full h-40 object-cover rounded-2xl" />
-              <img src="/images/gallery/bw20.jpg" alt="Чёрно-белые фотографии в архиве" className="w-full h-40 object-cover rounded-2xl" />
-              <img src="/images/gallery/color20.jpg" alt="Цветные фотографии в архиве" className="w-full h-40 object-cover rounded-2xl" />
+              <img src="/images/ozifrovka/archive-1.jpg" alt="Фотоархив заказчика" className="w-full h-40 md:h-52 object-cover rounded-2xl" />
+              <img src="/images/ozifrovka/archive-2.jpg" alt="Работа с фотоархивом" className="w-full h-40 md:h-52 object-cover rounded-2xl" />
+              <img src="/images/ozifrovka/archive-3.jpg" alt="Просмотр семейных снимков" className="w-full h-36 md:h-44 object-cover rounded-2xl" />
+              <img src="/images/ozifrovka/archive-4.jpg" alt="Семейные фотографии" className="w-full h-36 md:h-44 object-cover rounded-2xl" />
             </div>
 
             <div>
@@ -278,10 +278,12 @@ export default function OzifrovkaPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-2">
-              <img src="/images/gallery/digital.jpg" alt="Оцифровка на месте хранения архива" className="w-full h-48 object-cover rounded-2xl" />
-              <img src="/images/gallery/family.jpg" alt="Фотокопировальный стенд" className="w-full h-48 object-cover rounded-2xl" />
-              <img src="/images/gallery/portrait.jpg" alt="Съёмка оригиналов" className="w-full h-48 object-cover rounded-2xl" />
-              <img src="/images/gallery/instant.jpg" alt="Контроль сохранности носителей" className="w-full h-48 object-cover rounded-2xl" />
+              <img src="/images/ozifrovka/process-1.jpg" alt="Установка фотокопировального стенда" className="w-full h-36 md:h-44 object-cover rounded-2xl" />
+              <img src="/images/ozifrovka/process-2.jpg" alt="Юстировка камеры и освещения" className="w-full h-36 md:h-44 object-cover rounded-2xl" />
+              <img src="/images/ozifrovka/process-3.jpg" alt="Съёмка оригинала" className="w-full h-36 md:h-44 object-cover rounded-2xl" />
+              <img src="/images/ozifrovka/process-4.jpg" alt="Контроль кадра на экране" className="w-full h-36 md:h-44 object-cover rounded-2xl" />
+              <img src="/images/ozifrovka/process-5.jpg" alt="Обработка и сохранение файлов" className="w-full h-36 md:h-44 object-cover rounded-2xl" />
+              <img src="/images/ozifrovka/process-6.jpg" alt="Передача цифрового архива заказчику" className="w-full h-36 md:h-44 object-cover rounded-2xl" />
             </div>
           </div>
         </div>
