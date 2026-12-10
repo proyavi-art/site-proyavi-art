@@ -211,16 +211,35 @@ export default function OzifrovkaPage() {
 
   return (
     <div className="bg-[#A7D48D]">
-      {/* HERO */}
-      <section className="pt-24 pb-12 px-4 text-center">
-        <div className="max-w-6xl mx-auto">
-          <img
-            src="/images/ozifrovka/hero.jpg"
-            alt="Выездная оцифровка фотоархивов — процесс работы"
-            className="w-full h-56 md:h-80 object-cover rounded-2xl mb-10"
-          />
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Выездная оцифровка фотоархивов.</h1>
-          <p className="text-xl text-gray-700">Бережно. В вашем присутствии.</p>
+      {/* HERO — полная ширина, без отступов */}
+      <section className="relative w-full h-[50vw] min-h-[440px] max-h-[800px]">
+        <img
+          src="/images/ozifrovka/hero.jpg"
+          alt="Выездная оцифровка фотоархивов — процесс работы"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        {/* вуаль для читаемости текста */}
+        <div className="absolute inset-0 bg-black/25" />
+
+        {/* Вверху по центру — как в разделе «О нас» */}
+        <div className="absolute top-8 md:top-12 left-0 right-0 flex justify-center px-4">
+          <div className="w-full max-w-2xl flex items-center gap-6">
+            <div className="flex-1 h-px bg-white/40" />
+            <span className="text-sm md:text-base text-white/90 tracking-[0.3em] uppercase font-medium whitespace-nowrap">
+              Мы есть свет.
+            </span>
+            <div className="flex-1 h-px bg-white/40" />
+          </div>
+        </div>
+
+        {/* Внизу по центру — тот же размер, что и «Мы есть свет.» */}
+        <div className="absolute bottom-8 md:bottom-14 left-0 right-0 text-center px-4">
+          <h1 className="text-sm md:text-base text-white tracking-[0.3em] uppercase font-medium whitespace-nowrap mb-3">
+            Выездная оцифровка фотоархивов.
+          </h1>
+          <p className="text-xs md:text-sm text-white/80 tracking-wide">
+            Бережно. В вашем присутствии.
+          </p>
         </div>
       </section>
 
