@@ -8,6 +8,7 @@ export default function Header() {
   const links = [
     { href: "/", label: "Главная" },
     { href: "/uslugi", label: "Услуги" },
+    { href: "/ozifrovka", label: "Оцифровка" },
     { href: "/portfolio", label: "Портфолио" },
     { href: "/o-nas", label: "О нас" },
   ];
