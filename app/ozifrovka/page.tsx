@@ -1,0 +1,424 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+const prices = {
+  photoGood: 30,
+  photoWorn: 100,
+  albumGood: 60,
+  albumWorn: 120,
+  dager: 500,
+  slideGood: 25,
+  slideWorn: 60,
+  docGood: 30,
+  docWorn: 100,
+};
+
+const MIN_ORDER = 6000;
+
+const steps = [
+  {
+    n: "1",
+    title: "Размещение заявки на сайте или в телеграмм",
+    text: "Вы пишете или звоните. Вы сообщаете объем архива, тип носителей и их состояние. Мы сообщаем предварительную стоимость работ. Выбираем удобное время. Воронеж и город — выезд бесплатный. Стоимость выезда за город — по договоренности или по мере поступления заявок.",
+  },
+  {
+    n: "2",
+    title: "Выезд и разбор",
+    text: "Наш специалист приезжает к вам домой (или в офис) с готовым к работе комплектом. Установка оборудования занимает 10–15 минут. Для работы оборудования с вашей стороны необходимо предоставить стол с рабочим пространством минимум 500×500 мм и розетку для подключения ноутбука и освещения. Вы можете присутствовать при всей съёмке — наблюдать за процессом и сохранностью носителей.",
+  },
+  {
+    n: "3",
+    title: "Съёмка и контроль",
+    text: "С каждым из типов носителей мы работаем по заранее отработанным алгоритмам. Скорость процесса зависит от состояния носителей. В среднем обработка 100–200 фото проходит за 1–2 часа с полным контролем качества. Вы можете присутствовать при всей съёмке — наблюдать за процессом и сохранностью носителей.",
+  },
+  {
+    n: "4",
+    title: "Передача файлов и оригиналов",
+    text: "Оригиналы сразу возвращаются на место — в альбомы и коробки. Файлы сохраняются на ваш носитель (флешка, внешний диск) или загружаются в облако (при наличии высокоскоростного интернета). Если требуется реставрация и реконструкция, то данная работа выполняется в офисе на более высокопроизводительном оборудовании специально подготовленными специалистами.",
+  },
+];
+
+const benefits = [
+  {
+    title: "Остановить влияние времени.",
+    text: "Цифровая копия позволяет зафиксировать состояние фотоизображения и сохранить его от дальнейшего физического старения оригинала. Цифровой файл не выцветает и не разрушается от времени и многократного просмотра. Его можно копировать и создавать резервные экземпляры.",
+  },
+  {
+    title: "Точнее систематизировать, каталогизировать.",
+    text: "Цифровые файлы фотографий легко упорядочить с помощью программных средств: распределить по папкам, присвоить понятные названия, сгруппировать по событиям, людям или периодам жизни. Можно сохранять последовательность альбома и в дальнейшем быстро находить нужные снимки.",
+  },
+  {
+    title: "Увидеть больше.",
+    text: "Высокое разрешение (24 Мп) и возможности цифровой обработки позволяют работать с деталями изображения, которые трудно различимы на оригинале отчётливей реставрации. При необходимости можно проработать детали в тенях, восстановить тональный баланс. Иногда в цифровой копии обнаруживаются подробности, прежде остававшиеся незамеченными.",
+  },
+  {
+    title: "Реставрировать и вернуть мгновение в цвете.",
+    text: "Цифровая копия открывает возможность для дальнейшей работы с изображением: восстановления его целостности, удаления пыли, царапин и других повреждений, устранения несовершенств фототехнологии и ошибок, возникших при фотографировании или проявке.",
+  },
+];
+
+const categories = [
+  {
+    key: "photo",
+    img: "/images/gallery/family.jpg",
+    title: "Отдельные фотографии в различном состоянии",
+    goodLabel: "в хорошем - 30 руб/шт.",
+    wornLabel: "в ветхом - от 100 руб/шт.",
+  },
+  {
+    key: "album",
+    img: "/images/gallery/places.jpg",
+    title: "Фотоальбомы без изъятия фотографий",
+    goodLabel: "в хорошем от 60 руб/шт.",
+    wornLabel: "в ветхом от 120 руб/шт.",
+  },
+  {
+    key: "dager",
+    img: "/images/gallery/xix.jpg",
+    title: "Дагеротипы, амбротипы, тинтипии, ферротипии.",
+    goodLabel: "",
+    wornLabel: "в зависимости от сохранности - от 500 руб/шт.",
+  },
+  {
+    key: "slide",
+    img: "/images/gallery/bw20.jpg",
+    title: "Слайды и негативы",
+    goodLabel: "в хорошем - 25 руб/шт.",
+    wornLabel: "в ветхом - от 60 руб/шт.",
+  },
+  {
+    key: "doc",
+    img: "/images/gallery/color20.jpg",
+    title: "Документы и письма",
+    goodLabel: "в хорошем состоянии 30 руб/шт.",
+    wornLabel: "в ветхом состоянии от 100 руб/шт.",
+  },
+];
+
+const included = [
+  "Оцифровка оригиналов на профессиональном фотокопировальном оборудовании.",
+  "Сохранение последовательности фотографий в альбомах.",
+  "Сортировка снимков по папкам и категориям по желанию заказчика.",
+  "Организация цифрового архива.",
+  "Передача готовых цифровых файлов заказчику на носитель заказчика.",
+];
+
+type Qty = {
+  photoGood: number; photoWorn: number;
+  albumGood: number; albumWorn: number;
+  dager: number;
+  slideGood: number; slideWorn: number;
+  docGood: number; docWorn: number;
+};
+
+export default function OzifrovkaPage() {
+  const router = useRouter();
+
+  const [qty, setQty] = useState<Qty>({
+    photoGood: 0, photoWorn: 0,
+    albumGood: 0, albumWorn: 0,
+    dager: 0,
+    slideGood: 0, slideWorn: 0,
+    docGood: 0, docWorn: 0,
+  });
+  const [form, setForm] = useState({ name: "", phone: "", email: "" });
+  const [agree, setAgree] = useState(false);
+  const [captchaNums] = useState<[number, number]>([
+    2 + Math.floor(Math.random() * 7),
+    2 + Math.floor(Math.random() * 7),
+  ]);
+  const [captcha, setCaptcha] = useState("");
+  const [sending, setSending] = useState(false);
+
+  const rawSum =
+    qty.photoGood * prices.photoGood +
+    qty.photoWorn * prices.photoWorn +
+    qty.albumGood * prices.albumGood +
+    qty.albumWorn * prices.albumWorn +
+    qty.dager * prices.dager +
+    qty.slideGood * prices.slideGood +
+    qty.slideWorn * prices.slideWorn +
+    qty.docGood * prices.docGood +
+    qty.docWorn * prices.docWorn;
+
+  const hasItems = rawSum > 0;
+  const sumText = !hasItems
+    ? "—"
+    : rawSum < MIN_ORDER
+    ? `≈ ${MIN_ORDER.toLocaleString("ru-RU")} ₽ (минимальный заказ)`
+    : `≈ ${rawSum.toLocaleString("ru-RU")} ₽`;
+
+  const set = (k: keyof Qty, v: string) =>
+    setQty((q) => ({ ...q, [k]: Math.max(0, parseInt(v || "0", 10) || 0) }));
+
+  const qtyLine = (label: string, v: number) =>
+    v > 0 ? `${label}: ${v} шт` : "";
+
+  const summary = [
+    `Предварительная сумма: ${sumText}`,
+    [
+      qtyLine("Отдельные фотографии (хорошее состояние)", qty.photoGood),
+      qtyLine("Отдельные фотографии (ветхое состояние)", qty.photoWorn),
+      qtyLine("Фотографии в фотоальбоме (хорошее)", qty.albumGood),
+      qtyLine("Фотографии в фотоальбоме (ветхое)", qty.albumWorn),
+      qtyLine("Дагеротипы, амбротипы, тинтипии, ферротипии", qty.dager),
+      qtyLine("Слайды и негативы (хорошее)", qty.slideGood),
+      qtyLine("Слайды и негативы (ветхое)", qty.slideWorn),
+      qtyLine("Документы и письма (хорошее)", qty.docGood),
+      qtyLine("Документы и письма (ветхое)", qty.docWorn),
+    ]
+      .filter(Boolean)
+      .join("; "),
+    form.phone ? `Телефон: ${form.phone}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!agree) {
+      alert("Подтвердите согласие на обработку персональных данных");
+      return;
+    }
+    setSending(true);
+    try {
+      const fd = new FormData();
+      fd.append("name", form.name);
+      fd.append("email", form.email);
+      fd.append("phone", form.phone);
+      fd.append("service", "Оцифровка фотоархива");
+      fd.append("comments", summary);
+      fd.append("captcha", captcha);
+      fd.append("captcha_result", String(captchaNums[0] + captchaNums[1]));
+      const res = await fetch("/api/order", { method: "POST", body: fd });
+      const data = await res.json();
+      if (data.success) {
+        router.push("/spasibo");
+      } else {
+        alert(data.error || "Ошибка отправки заявки");
+      }
+    } catch {
+      alert("Ошибка сети. Попробуйте ещё раз.");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const inputCls =
+    "w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-black transition-colors";
+
+  return (
+    <div className="bg-[#A7D48D]">
+      {/* HERO */}
+      <section className="pt-24 pb-12 px-4 text-center">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-3 gap-2 mb-10">
+            <img src="/images/gallery/family.jpg" alt="Оцифровка семейных фотографий" className="w-full h-40 md:h-56 object-cover rounded-2xl" />
+            <img src="/images/gallery/portrait.jpg" alt="Оцифровка портретных фотографий" className="w-full h-40 md:h-56 object-cover rounded-2xl" />
+            <img src="/images/gallery/xix.jpg" alt="Оцифровка фотографий XIX века" className="w-full h-40 md:h-56 object-cover rounded-2xl" />
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Выездная оцифровка фотоархивов.</h1>
+          <p className="text-xl text-gray-700">Бережно. В вашем присутствии.</p>
+        </div>
+      </section>
+
+      {/* ЦЕННОСТЬ АРХИВА */}
+      <section className="py-16 px-4">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12">Мы осознаём ценность Вашего фотоархива.</h2>
+
+          <div className="grid lg:grid-cols-2 gap-10 items-start">
+            <div className="grid grid-cols-2 gap-2">
+              <img src="/images/gallery/places.jpg" alt="Работа с фотоархивом" className="w-full h-40 object-cover rounded-2xl" />
+              <img src="/images/gallery/instant.jpg" alt="Моментальные снимки в архиве" className="w-full h-40 object-cover rounded-2xl" />
+              <img src="/images/gallery/bw20.jpg" alt="Чёрно-белые фотографии в архиве" className="w-full h-40 object-cover rounded-2xl" />
+              <img src="/images/gallery/color20.jpg" alt="Цветные фотографии в архиве" className="w-full h-40 object-cover rounded-2xl" />
+            </div>
+
+            <div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Вам не нужно:</h3>
+              <ul className="space-y-3 text-gray-700 leading-relaxed">
+                <li>— составлять подробную опись фотоархива перед передачей;</li>
+                <li>— подготавливать фотографии и альбомы к транспортировке;</li>
+                <li>— рисковать сохранностью архива во время перевозки;</li>
+                <li>— передавать фотографии на хранение в фотомастерскую;</li>
+                <li>— переживать, как будут обращаться с оригиналами во время работы;</li>
+                <li>— забирать архив обратно после оцифровки;</li>
+                <li>— заново проверять наличие и состояние каждой фотографии после получения.</li>
+              </ul>
+              <p className="mt-6 text-lg font-medium text-gray-900">Фотоархив остаётся у Вас.</p>
+              <p className="mt-3 text-gray-700 leading-relaxed">
+                Вам не приходится переживать, что во время перевозки, хранения или работы могут произойти неприятности — вплоть до повреждения или утраты отдельных фотографий или всего архива.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ЭТАПЫ */}
+      <section className="py-16 px-4">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12">Мы оцифровываем там, где хранится ваш архив.</h2>
+
+          <div className="grid lg:grid-cols-2 gap-10 items-start">
+            <div className="space-y-8">
+              {steps.map((s) => (
+                <div key={s.n} className="flex gap-4">
+                  <div className="w-10 h-10 shrink-0 rounded-full bg-white border border-gray-200 flex items-center justify-center text-sm font-bold text-gray-700 shadow-sm">
+                    {s.n}
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-2">{s.title}</h3>
+                    <p className="text-gray-700 leading-relaxed">{s.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <img src="/images/gallery/digital.jpg" alt="Оцифровка на месте хранения архива" className="w-full h-48 object-cover rounded-2xl" />
+              <img src="/images/gallery/family.jpg" alt="Фотокопировальный стенд" className="w-full h-48 object-cover rounded-2xl" />
+              <img src="/images/gallery/portrait.jpg" alt="Съёмка оригиналов" className="w-full h-48 object-cover rounded-2xl" />
+              <img src="/images/gallery/instant.jpg" alt="Контроль сохранности носителей" className="w-full h-48 object-cover rounded-2xl" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ПРЕИМУЩЕСТВА */}
+      <section className="py-16 px-4">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-6">Сохраните мгновения и образ близких вам людей.</h2>
+          <p className="text-center text-lg text-gray-700 mb-12">Для себя и следующих поколений.</p>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {benefits.map((b) => (
+              <article key={b.title} className="bg-white p-8 rounded-2xl border border-gray-100 hover:shadow-lg transition-shadow">
+                <h3 className="text-xl font-semibold mb-3">{b.title}</h3>
+                <p className="text-gray-500 leading-relaxed text-sm">{b.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ЧТО ОЦИФРОВЫВАЕМ / ЦЕНЫ */}
+      <section className="py-16 px-4">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-16">Что мы оцифровываем. Стоимость.</h2>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {categories.map((c) => (
+              <article key={c.key} className="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-shadow">
+                <img src={c.img} alt={`Оцифровка — ${c.title}`} className="w-full h-48 object-cover" />
+                <div className="p-6">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">{c.title}</h3>
+                  {c.goodLabel && <p className="text-gray-600">{c.goodLabel}</p>}
+                  <p className="text-gray-600">{c.wornLabel}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* УСЛОВИЯ */}
+      <section className="py-16 px-4">
+        <div className="max-w-3xl mx-auto text-center space-y-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">Наши условия.</h2>
+          <p className="text-lg font-medium text-gray-900">Минимальная стоимость заказа — 6 000 ₽.</p>
+          <p className="text-gray-700 leading-relaxed">Выездное оборудование привозим к вам домой или в офис.</p>
+          <p className="text-gray-700 leading-relaxed">В пределах Воронежа и ближайшего пригорода (до 30 км) выезд бесплатный. Выезд за пределы основной зоны обслуживания рассчитывается отдельно.</p>
+          <p className="text-gray-700 leading-relaxed">Если стоимость непосредственно оцифровки меньше минимальной суммы заказа, разницу можно использовать для дополнительных услуг лаборатории ProЯвь — реставрацию, колоризацию или реконструкцию фотографий.</p>
+
+          <h3 className="text-xl font-bold text-gray-900 pt-8 mb-4">Что входит в стоимость</h3>
+          <ul className="space-y-2 text-gray-700 leading-relaxed">
+            {included.map((item) => (
+              <li key={item}>— {item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ФОРМА */}
+      <section className="py-16 px-4">
+        <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-gray-100 p-6 md:p-10">
+          <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-900 mb-2">Заявка на оцифровку фотоархива</h2>
+          <p className="text-center text-gray-500 mb-8">Заполните форму. Мы обязательно ответим.</p>
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Ваше имя</label>
+              <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={inputCls} type="text" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Телефон</label>
+              <input required value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className={inputCls} type="tel" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <input required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className={inputCls} type="email" />
+            </div>
+
+            <div>
+              <p className="text-sm font-medium text-gray-700 mb-1">Выберете какие фотоизображения вы хотите оцифровать и их количество.</p>
+              <p className="text-xs text-gray-400 mb-4">Укажите количество фотографий или документов. Предварительная сумма рассчитается автоматически.</p>
+
+              <div className="space-y-3">
+                {[
+                  { group: "Отдельные фотографии", fields: [["photoGood", "в хорошем состоянии"], ["photoWorn", "в ветхом состоянии"]] },
+                  { group: "Фотографии в фотоальбоме", fields: [["albumGood", "в хорошем состоянии"], ["albumWorn", "в ветхом состоянии"]] },
+                  { group: "Дагеротипы, амбротипы, тинтипии, ферротипии.", fields: [["dager", ""]] },
+                  { group: "Слайды и негативы", fields: [["slideGood", "в хорошем состоянии"], ["slideWorn", "в ветхом состоянии"]] },
+                  { group: "Документы и письма", fields: [["docGood", "в хорошем состоянии"], ["docWorn", "в ветхом состоянии"]] },
+                ].map((g) => (
+                  <div key={g.group} className="border border-gray-100 rounded-xl p-3">
+                    <p className="text-sm font-semibold text-gray-900 mb-2">{g.group}</p>
+                    {g.fields.map(([k, label]) => (
+                      <div key={k} className="flex items-center gap-2 mb-1">
+                        {label && <span className="text-sm text-gray-500 flex-1">{label}</span>}
+                        <input
+                          type="number"
+                          min="0"
+                          value={qty[k as keyof Qty] || ""}
+                          onChange={(e) => set(k as keyof Qty, e.target.value)}
+                          className="w-24 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-black"
+                        />
+                        <span className="text-sm text-gray-400">шт</span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-gray-50 rounded-xl p-4 text-center">
+              <p className="text-sm text-gray-500">Предварительная сумма заказа</p>
+              <p className="text-2xl font-bold text-gray-900 mt-1">{sumText}</p>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Капча: сколько будет {captchaNums[0]} + {captchaNums[1]}? *</label>
+              <input required value={captcha} onChange={(e) => setCaptcha(e.target.value)} className={inputCls} type="text" inputMode="numeric" placeholder="Введите ответ" />
+            </div>
+
+            <label className="flex items-start gap-2 text-sm text-gray-600 cursor-pointer">
+              <input required type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1" />
+              Я согласен на обработку персональных данных
+            </label>
+
+            <button
+              type="submit"
+              disabled={sending}
+              className="w-full px-10 py-4 bg-black text-white rounded-xl font-medium hover:bg-gray-800 transition-colors disabled:opacity-50"
+            >
+              {sending ? "Отправка..." : "Отправить заявку"}
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+  );
+}
