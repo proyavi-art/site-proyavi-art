@@ -21,12 +21,12 @@ const steps = [
   {
     n: "1",
     title: "Размещение заявки на сайте или в телеграмм",
-    text: "Вы пишете или звоните. Вы сообщаете объем архива, тип носителей и их состояние. Мы сообщаем предварительную стоимость работ. Выбираем удобное время. Воронеж и город — выезд бесплатный. Стоимость выезда за город — по договоренности или по мере поступления заявок.",
+    text: "Вы пишете или звоните. Вы сообщаете объем архива, тип носителей и их состояние. Мы сообщаем предварительную стоимость работ. Выбираем удобное время. Воронеж и пригород — выезд бесплатный. Остальные города по договоренности или по мере поступления заявок.",
   },
   {
     n: "2",
     title: "Выезд и разбор",
-    text: "Наш специалист приезжает к вам домой (или в офис) с готовым к работе комплектом. Установка оборудования занимает 10–15 минут. Для работы оборудования с вашей стороны необходимо предоставить стол с рабочим пространством минимум 500×500 мм и розетку для подключения ноутбука и освещения. Вы можете присутствовать при всей съёмке — наблюдать за процессом и сохранностью носителей.",
+    text: "Наш специалист приезжает к вам домой (или в офис) с переносным копистендом. Установка оборудования занимает 10–15 минут. Для работы оборудования с вашей стороны необходимо предоставить стол с рабочим пространством минимум 500×500 мм и возможностью подключения к розетке для ноутбука и освещения. Вы можете присутствовать при всей съёмке — наблюдать за процессом и сохранностью носителей.",
   },
   {
     n: "3",
@@ -299,13 +299,15 @@ export default function OzifrovkaPage() {
               ))}
             </div>
 
-            <div className="grid grid-cols-2 gap-2">
-              <img src="/images/ozifrovka/process-1.jpg" alt="Установка фотокопировального стенда" className="w-full h-36 md:h-44 object-cover rounded-2xl" />
-              <img src="/images/ozifrovka/process-2.jpg" alt="Юстировка камеры и освещения" className="w-full h-36 md:h-44 object-cover rounded-2xl" />
-              <img src="/images/ozifrovka/process-3.jpg" alt="Съёмка оригинала" className="w-full h-36 md:h-44 object-cover rounded-2xl" />
-              <img src="/images/ozifrovka/process-4.jpg" alt="Контроль кадра на экране" className="w-full h-36 md:h-44 object-cover rounded-2xl" />
-              <img src="/images/ozifrovka/process-5.jpg" alt="Обработка и сохранение файлов" className="w-full h-36 md:h-44 object-cover rounded-2xl" />
-              <img src="/images/ozifrovka/process-6.jpg" alt="Передача цифрового архива заказчику" className="w-full h-36 md:h-44 object-cover rounded-2xl" />
+            {/* Невидимый квадрат 6×3: как мы делаем. Порядок proc-1..7 не менять! */}
+            <div className="grid grid-cols-6 grid-rows-3 gap-[3px] aspect-square w-full">
+              <img src="/images/ozifrovka/proc-1.jpg" alt="Заявка: фиксируем состав архива и договариваемся о времени" title="Шаг 1" className="col-span-4 w-full h-full object-cover" />
+              <img src="/images/ozifrovka/proc-2.jpg" alt="Выезд: специалист прибывает с переносным копистендом" title="Шаг 2" className="col-span-2 w-full h-full object-cover" />
+              <img src="/images/ozifrovka/proc-3.jpg" alt="Установка и юстировка стенда — 10–15 минут" title="Шаг 3" className="col-span-2 w-full h-full object-cover" />
+              <img src="/images/ozifrovka/proc-4.jpg" alt="Передача носителя: бережная работа в перчатках" title="Шаг 4" className="col-span-2 w-full h-full object-cover" />
+              <img src="/images/ozifrovka/proc-5.jpg" alt="Съёмка: контроль кадра, заказчик присутствует" title="Шаг 5" className="col-span-2 w-full h-full object-cover" />
+              <img src="/images/ozifrovka/proc-6.jpg" alt="Сохранение файлов и возврат оригиналов на место" title="Шаг 6" className="col-span-3 w-full h-full object-cover" />
+              <img src="/images/ozifrovka/proc-7.jpg" alt="Просмотр результата и передача цифрового архива" title="Шаг 7" className="col-span-3 w-full h-full object-cover" />
             </div>
           </div>
         </div>
