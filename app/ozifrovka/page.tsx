@@ -210,7 +210,7 @@ export default function OzifrovkaPage() {
     "w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-black transition-colors";
 
   return (
-    <div className="bg-[#A7D48D]">
+    <div className="bg-gradient-to-b from-black via-neutral-300 via-50% to-white to-80%">
       {/* HERO — полная ширина, без отступов */}
       <section className="relative w-full h-[50vw] min-h-[440px] max-h-[800px]">
         <img
@@ -218,14 +218,11 @@ export default function OzifrovkaPage() {
           alt="Выездная оцифровка фотоархивов — процесс работы"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        {/* вуаль для читаемости текста */}
-        <div className="absolute inset-0 bg-black/25" />
-
         {/* Вверху по центру — как в разделе «О нас» */}
         <div className="absolute top-8 md:top-12 left-0 right-0 flex justify-center px-4">
           <div className="w-full max-w-2xl flex items-center gap-6">
             <div className="flex-1 h-px bg-white/40" />
-            <span className="text-sm md:text-base text-white/90 tracking-[0.3em] uppercase font-medium whitespace-nowrap">
+            <span className="text-sm md:text-base text-white tracking-[0.3em] uppercase font-medium whitespace-nowrap drop-shadow-lg">
               Мы есть свет.
             </span>
             <div className="flex-1 h-px bg-white/40" />
@@ -234,10 +231,10 @@ export default function OzifrovkaPage() {
 
         {/* Внизу по центру — тот же размер, что и «Мы есть свет.» */}
         <div className="absolute bottom-8 md:bottom-14 left-0 right-0 text-center px-4">
-          <h1 className="text-sm md:text-base text-white tracking-[0.3em] uppercase font-medium whitespace-nowrap mb-3">
+          <h1 className="text-sm md:text-base text-white tracking-[0.3em] uppercase font-medium whitespace-nowrap mb-3 drop-shadow-lg">
             Выездная оцифровка фотоархивов.
           </h1>
-          <p className="text-xs md:text-sm text-white/80 tracking-wide">
+          <p className="text-xs md:text-sm text-white tracking-wide drop-shadow">
             Бережно. В вашем присутствии.
           </p>
         </div>
@@ -246,19 +243,25 @@ export default function OzifrovkaPage() {
       {/* ЦЕННОСТЬ АРХИВА */}
       <section className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12">Мы осознаём ценность Вашего фотоархива.</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-white mb-12">Мы осознаём ценность Вашего фотоархива.</h2>
 
           <div className="grid lg:grid-cols-2 gap-10 items-start">
-            <div className="grid grid-cols-2 gap-2">
-              <img src="/images/ozifrovka/archive-1.jpg" alt="Фотоархив заказчика" className="w-full h-40 md:h-52 object-cover rounded-2xl" />
-              <img src="/images/ozifrovka/archive-2.jpg" alt="Работа с фотоархивом" className="w-full h-40 md:h-52 object-cover rounded-2xl" />
-              <img src="/images/ozifrovka/archive-3.jpg" alt="Просмотр семейных снимков" className="w-full h-36 md:h-44 object-cover rounded-2xl" />
-              <img src="/images/ozifrovka/archive-4.jpg" alt="Семейные фотографии" className="w-full h-36 md:h-44 object-cover rounded-2xl" />
+            {/* Невидимый квадрат: история читается слева направо, сверху вниз.
+                Сетка 6 колонок × 3 строки. Чтобы добавить строку: grid-rows-4
+                и колонки 8 — квадрат сохранится. Порядок файлов story-1..7 не менять! */}
+            <div className="grid grid-cols-6 grid-rows-3 gap-[3px] aspect-square w-full">
+              <img src="/images/ozifrovka/story-1.jpg" alt="Сценарий, которого не будет: вести опись архива перед передачей" title="Сценарий 1" className="col-span-2 w-full h-full object-cover" />
+              <img src="/images/ozifrovka/story-2.jpg" alt="Сценарий, которого не будет: готовить фото к транспортировке" title="Сценарий 2" className="col-span-4 w-full h-full object-cover" />
+              <img src="/images/ozifrovka/story-3.jpg" alt="Сценарий, которого не будет: рисковать архивом в дождь" title="Сценарий 3" className="col-span-3 w-full h-full object-cover" />
+              <img src="/images/ozifrovka/story-4.jpg" alt="Сценарий, которого не будет: передавать оригиналы в мастерскую" title="Сценарий 4" className="col-span-3 w-full h-full object-cover" />
+              <img src="/images/ozifrovka/story-5.jpg" alt="Сценарий, которого не будет: переживать об оригиналах" title="Сценарий 5" className="col-span-1 w-full h-full object-cover" />
+              <img src="/images/ozifrovka/story-6.jpg" alt="Сценарий, которого не будет: заново проверять каждое фото" title="Сценарий 6" className="col-span-2 w-full h-full object-cover" />
+              <img src="/images/ozifrovka/story-7.jpg" alt="Сценарий, которого не будет: риск повреждения оригинала" title="Сценарий 7" className="col-span-3 w-full h-full object-cover" />
             </div>
 
             <div>
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Вам не нужно:</h3>
-              <ul className="space-y-3 text-gray-700 leading-relaxed">
+              <h3 className="text-xl font-bold text-white mb-4">Вам не нужно:</h3>
+              <ul className="space-y-3 text-white/90 leading-relaxed">
                 <li>— составлять подробную опись фотоархива перед передачей;</li>
                 <li>— подготавливать фотографии и альбомы к транспортировке;</li>
                 <li>— рисковать сохранностью архива во время перевозки;</li>
@@ -267,8 +270,8 @@ export default function OzifrovkaPage() {
                 <li>— забирать архив обратно после оцифровки;</li>
                 <li>— заново проверять наличие и состояние каждой фотографии после получения.</li>
               </ul>
-              <p className="mt-6 text-lg font-medium text-gray-900">Фотоархив остаётся у Вас.</p>
-              <p className="mt-3 text-gray-700 leading-relaxed">
+              <p className="mt-6 text-lg font-medium text-white">Фотоархив остаётся у Вас.</p>
+              <p className="mt-3 text-white/80 leading-relaxed">
                 Вам не приходится переживать, что во время перевозки, хранения или работы могут произойти неприятности — вплоть до повреждения или утраты отдельных фотографий или всего архива.
               </p>
             </div>
@@ -279,7 +282,7 @@ export default function OzifrovkaPage() {
       {/* ЭТАПЫ */}
       <section className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-12">Мы оцифровываем там, где хранится ваш архив.</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-white mb-12">Мы оцифровываем там, где хранится ваш архив.</h2>
 
           <div className="grid lg:grid-cols-2 gap-10 items-start">
             <div className="space-y-8">
@@ -289,8 +292,8 @@ export default function OzifrovkaPage() {
                     {s.n}
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">{s.title}</h3>
-                    <p className="text-gray-700 leading-relaxed">{s.text}</p>
+                    <h3 className="text-xl font-semibold text-white mb-2">{s.title}</h3>
+                    <p className="text-white/80 leading-relaxed">{s.text}</p>
                   </div>
                 </div>
               ))}
