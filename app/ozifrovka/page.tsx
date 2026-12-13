@@ -299,15 +299,16 @@ export default function OzifrovkaPage() {
               ))}
             </div>
 
-            {/* Невидимый квадрат 6×3: как мы делаем. Порядок proc-1..7 не менять! */}
+            {/* Невидимый квадрат 6×3: как мы делаем (6 изображений).
+                Средний ряд: proc-3 (1:1) + широкий proc-4 (2:1). Нижний ряд без изменений.
+                Порядок файлов proc-1..6 не менять! */}
             <div className="grid grid-cols-6 grid-rows-3 gap-[3px] aspect-square w-full">
               <img src="/images/ozifrovka/proc-1.jpg" alt="Заявка: фиксируем состав архива и договариваемся о времени" title="Шаг 1" className="col-span-4 w-full h-full object-cover" />
               <img src="/images/ozifrovka/proc-2.jpg" alt="Выезд: специалист прибывает с переносным копистендом" title="Шаг 2" className="col-span-2 w-full h-full object-cover" />
               <img src="/images/ozifrovka/proc-3.jpg" alt="Установка и юстировка стенда — 10–15 минут" title="Шаг 3" className="col-span-2 w-full h-full object-cover" />
-              <img src="/images/ozifrovka/proc-4.jpg" alt="Передача носителя: бережная работа в перчатках" title="Шаг 4" className="col-span-2 w-full h-full object-cover" />
-              <img src="/images/ozifrovka/proc-5.jpg" alt="Съёмка: контроль кадра, заказчик присутствует" title="Шаг 5" className="col-span-2 w-full h-full object-cover" />
-              <img src="/images/ozifrovka/proc-6.jpg" alt="Сохранение файлов и возврат оригиналов на место" title="Шаг 6" className="col-span-3 w-full h-full object-cover" />
-              <img src="/images/ozifrovka/proc-7.jpg" alt="Просмотр результата и передача цифрового архива" title="Шаг 7" className="col-span-3 w-full h-full object-cover" />
+              <img src="/images/ozifrovka/proc-4.jpg" alt="Съёмка: бережная работа с носителями при заказчике" title="Шаг 4" className="col-span-4 w-full h-full object-cover" />
+              <img src="/images/ozifrovka/proc-5.jpg" alt="Сохранение файлов и возврат оригиналов на место" title="Шаг 5" className="col-span-3 w-full h-full object-cover" />
+              <img src="/images/ozifrovka/proc-6.jpg" alt="Просмотр результата и передача цифрового архива" title="Шаг 6" className="col-span-3 w-full h-full object-cover" />
             </div>
           </div>
         </div>
