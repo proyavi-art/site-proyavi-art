@@ -320,7 +320,7 @@ export default function OzifrovkaPage() {
           <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-6">Сохраните мгновения и образ близких вам людей.</h2>
           <p className="text-center text-lg text-gray-700 mb-12">Для себя и следующих поколений.</p>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 gap-6">
             {benefits.map((b) => (
               <article key={b.title} className="bg-white p-8 rounded-2xl border border-gray-100 hover:shadow-lg transition-shadow">
                 <h3 className="text-xl font-semibold mb-3">{b.title}</h3>
