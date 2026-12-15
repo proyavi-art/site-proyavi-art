@@ -207,7 +207,7 @@ export default function OzifrovkaPage() {
   };
 
   const inputCls =
-    "w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-black transition-colors";
+    "w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-black transition-colors";
 
   return (
     <div className="bg-gradient-to-b from-black via-neutral-300 via-50% to-white to-80%">
@@ -218,6 +218,9 @@ export default function OzifrovkaPage() {
           alt="Выездная оцифровка фотоархивов — процесс работы"
           className="absolute inset-0 w-full h-full object-cover"
         />
+        {/* Плавный переход от hero к основному блоку */}
+        <div className="absolute bottom-0 left-0 right-0 h-28 md:h-36 bg-gradient-to-b from-transparent to-black" />
+
         {/* Вверху по центру — как в разделе «О нас» */}
         <div className="absolute top-8 md:top-12 left-0 right-0 flex justify-center px-4">
           <div className="w-full max-w-2xl flex items-center gap-6">
@@ -371,7 +374,7 @@ export default function OzifrovkaPage() {
 
       {/* ФОРМА */}
       <section className="py-16 px-4">
-        <div className="max-w-2xl mx-auto bg-white rounded-2xl border border-gray-100 p-6 md:p-10">
+        <div className="max-w-2xl mx-auto bg-neutral-200 rounded-2xl border border-neutral-300 p-6 md:p-10">
           <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-900 mb-2">Заявка на оцифровку фотоархива</h2>
           <p className="text-center text-gray-500 mb-8">Заполните форму. Мы обязательно ответим.</p>
 
@@ -421,7 +424,7 @@ export default function OzifrovkaPage() {
               </div>
             </div>
 
-            <div className="bg-gray-50 rounded-xl p-4 text-center">
+            <div className="bg-white border border-gray-200 rounded-xl p-4 text-center">
               <p className="text-sm text-gray-500">Предварительная сумма заказа</p>
               <p className="text-2xl font-bold text-gray-900 mt-1">{sumText}</p>
             </div>
