@@ -14,7 +14,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/spasibo"],
+        disallow: ["/spasibo", "/spasibo-ozifrovka"],
       },
     ],
     sitemap: "https://proyavi.art/sitemap.xml",
