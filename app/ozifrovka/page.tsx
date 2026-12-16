@@ -143,6 +143,13 @@ export default function OzifrovkaPage() {
     qty.docGood * prices.docGood +
     qty.docWorn * prices.docWorn;
 
+  const totalItems =
+    qty.photoGood + qty.photoWorn +
+    qty.albumGood + qty.albumWorn +
+    qty.dager +
+    qty.slideGood + qty.slideWorn +
+    qty.docGood + qty.docWorn;
+
   const hasItems = rawSum > 0;
   const sumText = !hasItems
     ? "—"
@@ -195,7 +202,7 @@ export default function OzifrovkaPage() {
       const res = await fetch("/api/order", { method: "POST", body: fd });
       const data = await res.json();
       if (data.success) {
-        router.push("/spasibo");
+        router.push(`/spasibo-ozifrovka?n=${totalItems}&s=${rawSum}`);
       } else {
         alert(data.error || "Ошибка отправки заявки");
       }
@@ -210,7 +217,7 @@ export default function OzifrovkaPage() {
     "w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-black transition-colors";
 
   return (
-    <div className="bg-gradient-to-b from-black via-neutral-300 via-50% to-white to-80%">
+    <div className="bg-black">
       {/* HERO — полная ширина, без отступов */}
       <section className="relative w-full h-[50vw] min-h-[440px] max-h-[800px]">
         <img
@@ -242,6 +249,9 @@ export default function OzifrovkaPage() {
           </p>
         </div>
       </section>
+
+      {/* Градиент фона начинается здесь — сразу после hero */}
+      <div className="bg-gradient-to-b from-black via-neutral-300 via-50% to-white to-85%">
 
       {/* ЦЕННОСТЬ АРХИВА */}
       <section className="py-16 px-4">
@@ -404,7 +414,7 @@ export default function OzifrovkaPage() {
                   { group: "Слайды и негативы", fields: [["slideGood", "в хорошем состоянии"], ["slideWorn", "в ветхом состоянии"]] },
                   { group: "Документы и письма", fields: [["docGood", "в хорошем состоянии"], ["docWorn", "в ветхом состоянии"]] },
                 ].map((g) => (
-                  <div key={g.group} className="border border-gray-100 rounded-xl p-3">
+                  <div key={g.group} className="bg-neutral-50 border border-gray-200 rounded-xl p-3">
                     <p className="text-sm font-semibold text-gray-900 mb-2">{g.group}</p>
                     {g.fields.map(([k, label]) => (
                       <div key={k} className="flex items-center gap-2 mb-1">
@@ -449,6 +459,7 @@ export default function OzifrovkaPage() {
           </form>
         </div>
       </section>
+      </div>
     </div>
   );
 }
